@@ -1,0 +1,451 @@
+[
+    {
+        "id": "e5f38086f7ab8b92",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a4b4ef1011b1dfa2",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ee5db2404097deae",
+        "type": "ui_tab",
+        "name": "waterlevel",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "e50723f0b9195353",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "ee5db2404097deae",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "8689726e88b60a09",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "637bd999d9a5e063",
+        "type": "mqtt in",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "topic": "water/level",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "a4b4ef1011b1dfa2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 100,
+        "y": 280,
+        "wires": [
+            [
+                "f45b81e7d00d7b1b",
+                "3f4654c13aaafa28",
+                "f292d788fe02da8a"
+            ]
+        ]
+    },
+    {
+        "id": "f45b81e7d00d7b1b",
+        "type": "debug",
+        "z": "e5f38086f7ab8b92",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 300,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "07fa51721004e8f6",
+        "type": "mqtt out",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "topic": "water/command",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "a4b4ef1011b1dfa2",
+        "x": 740,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "3f4654c13aaafa28",
+        "type": "function",
+        "z": "e5f38086f7ab8b92",
+        "name": "function 1",
+        "func": "// 1. ดึงค่าจากระบบ (ใช้ context.get หรือ flow.get)\nlet maxWater = flow.get('maxWater') || 0;\n// ตั้งค่าเริ่มต้นให้สูงไว้ก่อน (เช่น 999) เพื่อให้ค่าที่เข้ามาครั้งแรก \"น้อยกว่า\" เสมอ\nlet minWater = flow.get('minWater') || 999; \nlet currentLevel = parseFloat(msg.payload);\n\n// 2. คำนวณค่าสูงสุด\nif (currentLevel > maxWater) {\n    maxWater = currentLevel;\n    flow.set('maxWater', maxWater);\n}\n\n// 3. คำนวณค่าต่ำสุด (เพิ่มเงื่อนไข > 0 เพื่อกันค่า Error)\nif (currentLevel < minWater && currentLevel > 0) {\n    minWater = currentLevel;\n    flow.set('minWater', minWater);\n}\n\n// 4. ส่งค่าออกไป 3 ช่องทางแยกกัน (ตรวจสอบลำดับ Output ด้วยนะครับ)\nreturn [\n    { payload: currentLevel }, // ช่องที่ 1: ส่งไป Gauge\n    { payload: maxWater },     // ช่องที่ 2: ส่งไป Text (สูงสุด)\n    { payload: minWater }      // ช่องที่ 3: ส่งไป Text (ต่ำสุด)\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 380,
+        "wires": [
+            [
+                "249a1a78765f40e6"
+            ],
+            [
+                "ec9e430257ab87c7"
+            ],
+            [
+                "63496ba5a15f637d"
+            ]
+        ]
+    },
+    {
+        "id": "7acad3623abd9067",
+        "type": "inject",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "00 00 * * *",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "str",
+        "x": 410,
+        "y": 520,
+        "wires": [
+            [
+                "65345c32898d06e0"
+            ]
+        ]
+    },
+    {
+        "id": "65345c32898d06e0",
+        "type": "change",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "maxWater",
+                "pt": "flow",
+                "to": "0",
+                "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "minWater",
+                "pt": "flow",
+                "to": "null",
+                "tot": "json"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 600,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "249a1a78765f40e6",
+        "type": "switch",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "300",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 530,
+        "y": 280,
+        "wires": [
+            [
+                "0e9fc57eea0ec964"
+            ]
+        ]
+    },
+    {
+        "id": "0e9fc57eea0ec964",
+        "type": "change",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "ระวัง! ระดับน้ำใกล้ล้นตลิ่ง",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 720,
+        "y": 280,
+        "wires": [
+            [
+                "b8e55d57b8c299a8"
+            ]
+        ]
+    },
+    {
+        "id": "ec9e430257ab87c7",
+        "type": "ui_text",
+        "z": "e5f38086f7ab8b92",
+        "group": "e50723f0b9195353",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "สูงสุดวันนี้",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 560,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "63496ba5a15f637d",
+        "type": "ui_text",
+        "z": "e5f38086f7ab8b92",
+        "group": "e50723f0b9195353",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "ต่ำสุดวันนี้",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 560,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "f292d788fe02da8a",
+        "type": "ui_gauge",
+        "z": "e5f38086f7ab8b92",
+        "name": "",
+        "group": "e50723f0b9195353",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "ระดับน้ำ",
+        "label": "CM",
+        "format": "{{msg.payload}}",
+        "min": 0,
+        "max": "400",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 360,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "b8e55d57b8c299a8",
+        "type": "ui_toast",
+        "z": "e5f38086f7ab8b92",
+        "position": "dialog",
+        "displayTime": "5",
+        "highlight": "",
+        "sendall": true,
+        "outputs": 1,
+        "ok": "OK",
+        "cancel": "Cancel",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "",
+        "x": 930,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0db2feba1ed19c2f",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
